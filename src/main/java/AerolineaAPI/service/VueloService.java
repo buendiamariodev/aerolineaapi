@@ -21,7 +21,25 @@ public class VueloService {
         return vueloRepository.findAll();
     }
 
+    public Vuelo findById(Long id) {
+        return vueloRepository.findById(id).orElse(null);
+    }
+
     public Vuelo save(Vuelo vuelo) {
         return vueloRepository.save(vuelo);
+    }
+
+    public Vuelo update(Long id, Vuelo datos) {
+        Vuelo vuelo = vueloRepository.findById(id).orElse(null);
+        if (vuelo == null) return null;
+        vuelo.setOrigen(datos.getOrigen());
+        vuelo.setDestino(datos.getDestino());
+        vuelo.setFechaHora(datos.getFechaHora());
+        vuelo.setEstado(datos.getEstado());
+        return vueloRepository.save(vuelo);
+    }
+
+    public void delete(Long id) {
+        vueloRepository.deleteById(id);
     }
 }

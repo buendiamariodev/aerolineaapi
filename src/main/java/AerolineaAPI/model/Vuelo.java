@@ -1,7 +1,8 @@
 package AerolineaAPI.model;
 
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 @Entity
@@ -12,23 +13,24 @@ public class Vuelo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "El origen no puede estar vacío")
     @Column(nullable = false)
     private String origen;
 
+    @NotBlank(message = "El destino no puede estar vacío")
     @Column(nullable = false)
     private String destino;
 
+    @NotNull(message = "La fecha y hora del vuelo son obligatorias")
     @Column(nullable = false)
     private LocalDateTime fechaHora;
 
+    @NotNull(message = "El estado del vuelo es obligatorio")
     @Enumerated(EnumType.STRING)
     private EstadoVuelo estado;
 
-    // Constructor vacío — obligatorio para JPA
-    public Vuelo() {
-    }
+    public Vuelo() {}
 
-    // Constructor completo
     public Vuelo(String origen, String destino, LocalDateTime fechaHora, EstadoVuelo estado) {
         this.origen = origen;
         this.destino = destino;
@@ -36,44 +38,18 @@ public class Vuelo {
         this.estado = estado;
     }
 
-    // Getters y Setters
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getOrigen() { return origen; }
+    public void setOrigen(String origen) { this.origen = origen; }
 
-    public String getOrigen() {
-        return origen;
-    }
+    public String getDestino() { return destino; }
+    public void setDestino(String destino) { this.destino = destino; }
 
-    public void setOrigen(String origen) {
-        this.origen = origen;
-    }
+    public LocalDateTime getFechaHora() { return fechaHora; }
+    public void setFechaHora(LocalDateTime fechaHora) { this.fechaHora = fechaHora; }
 
-    public String getDestino() {
-        return destino;
-    }
-
-    public void setDestino(String destino) {
-        this.destino = destino;
-    }
-
-    public LocalDateTime getFechaHora() {
-        return fechaHora;
-    }
-
-    public void setFechaHora(LocalDateTime fechaHora) {
-        this.fechaHora = fechaHora;
-    }
-
-    public EstadoVuelo getEstado() {
-        return estado;
-    }
-
-    public void setEstado(EstadoVuelo estado) {
-        this.estado = estado;
-    }
+    public EstadoVuelo getEstado() { return estado; }
+    public void setEstado(EstadoVuelo estado) { this.estado = estado; }
 }
